@@ -1,0 +1,531 @@
+export struct Piece { kind: int, file: int, rank: int, alive: bool }
+export struct Row { number: string, white: string, black: string }
+export struct Target { file: int, rank: int, capture: bool }
+export struct Opening { name: string, black: bool, id: int }
+
+global Look {
+    out property <[image]> pieces: [
+        @image-url("../assets/sprites/wk.png"), @image-url("../assets/sprites/wq.png"), @image-url("../assets/sprites/wr.png"),
+        @image-url("../assets/sprites/wb.png"), @image-url("../assets/sprites/wn.png"), @image-url("../assets/sprites/wp.png"),
+        @image-url("../assets/sprites/bk.png"), @image-url("../assets/sprites/bq.png"), @image-url("../assets/sprites/br.png"),
+        @image-url("../assets/sprites/bb.png"), @image-url("../assets/sprites/bn.png"), @image-url("../assets/sprites/bp.png")];
+    out property <color> card: #172a20;
+    out property <color> line: #2e4a3c;
+    out property <color> gold: #c9a24a;
+    out property <color> ivory: #efede0;
+    out property <color> muted: #9db1a4;
+}
+
+// Own scrollbar: semi‑transparent, the color is set to match the background.
+component Scroll inherits Rectangle {
+    in property <color> thumb: white;
+    property <bool> scrolling;
+    view := Flickable {
+        width: 100%; height: 100%;
+        content-height: max(self.height, content.preferred-height);
+        changed content-y => { root.scrolling = true; idle.restart(); }
+        content := VerticalLayout { width: view.width; alignment: start; @children }
+    }
+    idle := Timer { interval: 800ms; running: root.scrolling; triggered => { root.scrolling = false; } }
+    if view.content-height > view.height + 1px: Rectangle {
+        property <length> size: max(30px, view.height * view.height / view.content-height);
+        property <length> start;
+        x: parent.width - 6px;
+        y: -view.content-y / (view.content-height - view.height) * (view.height - self.size);
+        width: 6px; height: self.size; border-radius: 3px;
+        background: root.thumb;
+        opacity: grip.has-hover || grip.pressed || root.scrolling ? 0.55 : 0.25;
+        animate opacity { duration: 500ms; easing: ease-out; }
+        grip := TouchArea {
+            pointer-event(e) => { if (e.kind == PointerEventKind.down) { start = view.content-y; } }
+            moved => {
+                if (self.pressed) {
+                    view.content-y = clamp(view.content-y - (self.mouse-y - self.pressed-y)
+                        * (view.content-height / view.height), view.height - view.content-height, 0px);
+                }
+            }
+        }
+    }
+}
+
+component Card inherits Rectangle {
+    background: Look.card;
+    border-color: Look.line;
+    border-width: 1px;
+    border-radius: 12px;
+}
+
+component Press inherits Rectangle {
+    in property <string> label;
+    callback clicked;
+    out property <bool> hover: touch.has-hover || focus.has-focus;
+    accessible-role: button;
+    accessible-label: label;
+    touch := TouchArea { mouse-cursor: pointer; clicked => { root.clicked(); } }
+    focus := FocusScope {
+        width: 0px;
+        key-pressed(e) => {
+            if (e.text == "\n" || e.text == " ") { root.clicked(); return accept; }
+            reject
+        }
+    }
+}
+
+component Action inherits Press {
+    in property <image> icon;
+    in property <bool> outline;
+    height: 40px;
+    min-width: row.preferred-width;
+    border-radius: 7px;
+    border-width: outline ? 1px : 0px;
+    border-color: Look.gold;
+    background: outline ? (self.hover ? Look.line : transparent) : self.hover ? #e0bd68 : Look.gold;
+    row := HorizontalLayout {
+        alignment: center; spacing: 8px; padding-left: 14px; padding-right: 14px;
+        if icon.width > 0: Image {
+            source: icon; width: 17px;
+            colorize: outline ? Look.gold : #17241f;
+        }
+        Text { text: root.label; color: outline ? Look.gold : #17241f; vertical-alignment: center; }
+    }
+}
+
+component Segments inherits Rectangle {
+    in property <[string]> items;
+    in property <int> current;
+    callback picked(int);
+    height: 40px;
+    border-radius: 8px;
+    border-width: 1px;
+    border-color: Look.line;
+    HorizontalLayout {
+        padding: 3px;
+        for item[i] in items: Press {
+            label: item;
+            border-radius: 6px;
+            background: i == current ? Look.gold : self.hover ? Look.line : transparent;
+            clicked => { picked(i); }
+            Text { text: item; color: i == current ? #17241f : Look.ivory; }
+        }
+    }
+}
+
+component Volume inherits HorizontalLayout {
+    in property <string> label;
+    in-out property <float> value;
+    callback changed();
+    callback released();
+    spacing: 12px; height: 28px;
+    function put(v: float) { value = clamp(v, 0, 100); changed(); }
+    Text { text: label; width: 100px; color: Look.muted; vertical-alignment: center; }
+    Rectangle { }
+    track := Rectangle {
+        width: 320px;
+        accessible-role: slider;
+        accessible-label: label;
+        Rectangle { height: 4px; border-radius: 2px; background: Look.line; }
+        Rectangle { x: 0; width: parent.width * value / 100; height: 4px; border-radius: 2px; background: Look.gold; }
+        Rectangle {
+            x: (parent.width - self.width) * value / 100;
+            width: 18px; height: 18px; border-radius: 9px; background: Look.gold;
+            border-width: keys.has-focus ? 2px : 0px; border-color: Look.ivory;
+        }
+        touch := TouchArea {
+            moved => { if (self.pressed) { put(self.mouse-x / self.width * 100); } }
+            pointer-event(e) => {
+                if (e.kind == PointerEventKind.down) { put(self.mouse-x / self.width * 100); }
+                if (e.kind == PointerEventKind.up) { released(); }
+            }
+        }
+        keys := FocusScope {
+            width: 0px;
+            key-pressed(e) => {
+                if (e.text == Key.LeftArrow) { put(value - 5); released(); return accept; }
+                if (e.text == Key.RightArrow) { put(value + 5); released(); return accept; }
+                reject
+            }
+        }
+    }
+    Text { text: round(value) + "%"; width: 44px; color: Look.ivory; horizontal-alignment: right; vertical-alignment: center; }
+}
+
+export component App inherits Window {
+    title: "Chess Openings";
+    preferred-width: 1060px;
+    preferred-height: 900px;
+    min-width: 820px;
+    min-height: 720px;
+    background: #1d382c;
+    default-font-size: 15px;
+    forward-focus: escape;
+
+    in-out property <int> screen;
+    in property <[string]> t;
+    in property <[Opening]> openings;
+    in property <int> filter;
+    in property <[styled-text]> intro;
+    property <bool> dragging;
+    property <int> from-file;
+    property <int> from-rank;
+    property <int> snap: -1; // figure has already been moved here
+    in property <[Piece]> pieces;
+    in property <int> bad-from: -1;
+    in property <int> bad-to: -1;
+    in property <int> last-from: -1;
+    in property <int> last-to: -1;
+    in property <int> selected: -1;
+    in property <string> arrow;
+    in property <string> heading;
+    in property <string> variation;
+    in property <[Row]> history;
+    in property <int> ply;
+    in property <[Target]> targets;
+    in property <bool> can-return;
+    in property <int> total;
+    in property <[string]> lessons;
+    in property <bool> ai;
+    in property <bool> more;
+    property <bool> picking;
+    in property <styled-text> comment;
+    in property <string> note;
+    in property <bool> finished;
+    in property <bool> error;
+    in property <bool> black;
+    in-out property <float> sfx-volume;
+    in-out property <float> music-volume;
+    in-out property <bool> flipped;
+
+    callback choose(int);
+    callback begin();
+    callback menu();
+    callback escape-pressed();
+    callback filtered(int);
+    callback hint();
+    callback open-list();
+    callback pick(int);
+    callback play-ai();
+    callback go(int);
+    callback engine-done(string, string, int, int);
+    callback hint-ready(string, int);
+    callback again();
+    callback flip();
+    callback press(int, int);
+    callback language(int);
+    callback volume-changed();
+    callback sfx-released();
+    callback quit();
+    in property <int> lang;
+
+    // cage grows along with the window, but within reasonable limits
+    property <length> c: clamp(min((root.height - 292px) / 8, (root.width - 342px) / 8), 56px, 84px);
+    property <length> column: 8 * c + 310px;
+    function file-x(file: int) -> length { (flipped ? 7 - file : file) * c }
+    function rank-y(rank: int) -> length { (flipped ? rank : 7 - rank) * c }
+
+    escape := FocusScope {
+        capture-key-pressed(e) => {
+            if (e.text == Key.Escape) {
+                if (picking) { picking = false; } else { root.escape-pressed(); }
+                return accept;
+            }
+            if (screen == 2 && e.text == Key.LeftArrow) { root.go(ply - 1); return accept; }
+            if (screen == 2 && e.text == Key.RightArrow) { root.go(ply + 1); return accept; }
+            reject
+        }
+
+        if screen == 0: Card {
+            width: min(parent.width - 80px, 860px);
+            height: min(parent.height - 60px, 920px);
+            VerticalLayout {
+                padding: 28px; spacing: 14px;
+                HorizontalLayout {
+                    Text { text: t[0]; font-size: 34px; color: Look.ivory; horizontal-stretch: 1; }
+                    if can-return: VerticalLayout {
+                        alignment: center;
+                        Action { label: "← " + t[23]; clicked => { root.escape-pressed(); } }
+                    }
+                }
+                Text { text: t[1]; color: Look.muted; }
+                Rectangle { height: 1px; background: Look.line; }
+                HorizontalLayout {
+                    Text { text: t[19]; font-size: 20px; color: Look.ivory; vertical-alignment: center; }
+                    Rectangle { }
+                    Segments {
+                        width: 340px; items: [t[12], t[13], t[14]]; current: filter;
+                        picked(i) => { root.filtered(i); }
+                    }
+                }
+                Scroll {
+                    vertical-stretch: 1;
+                    VerticalLayout {
+                        alignment: start; spacing: 10px; padding-right: 14px;
+                        for o in openings: Press {
+                            label: o.name;
+                            height: 54px; border-radius: 9px;
+                            background: self.hover ? #e0bd68 : Look.gold;
+                            clicked => { root.choose(o.id); }
+                            HorizontalLayout {
+                                padding: 12px; padding-left: 18px; spacing: 14px;
+                                Image { source: Look.pieces[o.black ? 11 : 5]; width: 30px; }
+                                Text { text: o.name; font-size: 17px; color: #17241f; vertical-alignment: center; horizontal-stretch: 1; }
+                                Rectangle {
+                                    width: 76px; border-radius: 5px; background: o.black ? #17241f50 : #ffffff50;
+                                    Text { text: o.black ? t[16] : t[15]; color: #17241f; font-size: 13px; }
+                                }
+                            }
+                        }
+                    }
+                }
+                Rectangle { height: 1px; background: Look.line; }
+                Text { text: t[2]; font-size: 20px; color: Look.ivory; }
+                HorizontalLayout {
+                    Text { text: t[17]; color: Look.muted; vertical-alignment: center; }
+                    Rectangle { }
+                    Segments {
+                        width: 376px; items: ["Русский", "English"]; current: lang;
+                        picked(i) => { root.language(i); }
+                    }
+                }
+                Volume {
+                    label: t[3]; value <=> sfx-volume;
+                    changed => { root.volume-changed(); }
+                    released => { root.sfx-released(); }
+                }
+                Volume { label: t[4]; value <=> music-volume; changed => { root.volume-changed(); } }
+                HorizontalLayout {
+                    alignment: end;
+                    Action { label: t[11]; outline: true; clicked => { root.quit(); } }
+                }
+            }
+        }
+
+        if screen == 1: Card {
+            width: min(parent.width - 80px, 760px);
+            height: parent.height - 80px;
+            VerticalLayout {
+                padding: 28px; spacing: 16px;
+                Scroll {
+                    VerticalLayout {
+                        alignment: start; padding-right: 14px; spacing: 16px;
+                        for block in intro: StyledText { text: block; default-color: Look.ivory; default-font-size: 17px; }
+                    }
+                }
+                HorizontalLayout {
+                    spacing: 12px; alignment: start;
+                    Action { label: t[5]; clicked => { root.begin(); } }
+                    Action { label: t[6]; outline: true; clicked => { root.menu(); } }
+                }
+            }
+        }
+
+        if screen == 2: Rectangle {
+            width: column;
+            VerticalLayout {
+                padding-top: 16px; padding-bottom: 16px; spacing: 16px; alignment: start;
+                HorizontalLayout {
+                    spacing: 18px;
+                    Card {
+                        width: 8 * c + 62px; height: 8 * c + 72px;
+                        Text { y: 9px; text: heading; color: Look.muted; font-size: 13px; }
+                        for i in 8: Text {
+                            x: 8px; y: 34px + i * c; width: 20px; height: c;
+                            text: flipped ? i + 1 : 8 - i;
+                            color: Look.ivory; vertical-alignment: center;
+                        }
+                        for letter[i] in ["a", "b", "c", "d", "e", "f", "g", "h"]: Text {
+                            x: 34px + file-x(i); y: 8 * c + 42px; width: c;
+                            text: letter; color: Look.ivory; horizontal-alignment: center;
+                        }
+                        Rectangle {
+                            x: 34px; y: 34px; width: 8 * c; height: 8 * c;
+                            border-radius: 6px; clip: true;
+                            for i in 64: Rectangle {
+                                x: file-x(mod(i, 8)); y: rank-y(floor(i / 8)); width: c; height: c;
+                                background: i == selected ? Look.gold : mod(mod(i, 8) + floor(i / 8), 2) == 1 ? #e8e2c4 : #739072;
+                                Rectangle {
+                                    background: #3d8fd1;
+                                    opacity: i == last-from ? 0.4 : i == last-to ? 0.6 : 0;
+                                }
+                                Rectangle {
+                                    background: #d9362b;
+                                    opacity: error && (i == bad-from || i == bad-to) ? 0.75 : 0;
+                                    animate opacity { duration: 400ms; }
+                                }
+                            }
+                            for p in pieces: Image {
+                                x: file-x(p.file); y: rank-y(p.rank); width: c; height: c;
+                                source: Look.pieces[p.kind];
+                                image-fit: contain;
+                                property <bool> held: dragging && p.alive && p.file == from-file && p.rank == from-rank;
+                                opacity: p.alive && !held ? 1 : 0;
+                                animate x, y {
+                                    duration: snap == p.rank * 8 + p.file && (p.kind >= 6) == black ? 0ms : 280ms;
+                                    easing: ease-in-out;
+                                }
+                                animate opacity { duration: dragging ? 0ms : 280ms; }
+                            }
+                            // dot on an empty square, a ring around the figure under attack
+                            for m in targets: Rectangle {
+                                width: m.capture ? c - 4px : c * 0.28;
+                                height: self.width;
+                                x: file-x(m.file) + (c - self.width) / 2;
+                                y: rank-y(m.rank) + (c - self.height) / 2;
+                                border-radius: self.width / 2;
+                                background: m.capture ? transparent : #17241f66;
+                                border-width: m.capture ? 5px : 0px;
+                                border-color: #17241f66;
+                            }
+                            Path {
+                                width: 100%; height: 100%;
+                                viewbox-width: 8; viewbox-height: 8;
+                                commands: arrow;
+                                fill: #ffd21fd0;
+                            }
+                            // one layer of the mouse covers the entire screen: both clicks and dragging
+                            drag := TouchArea {
+                                property <int> mouse-col: floor(self.mouse-x / c);
+                                property <int> mouse-line: floor(self.mouse-y / c);
+                                property <int> file: flipped ? 7 - mouse-col : mouse-col;
+                                property <int> rank: flipped ? mouse-line : 7 - mouse-line;
+                                property <bool> inside: mouse-col >= 0 && mouse-col < 8 && mouse-line >= 0 && mouse-line < 8;
+                                mouse-cursor: dragging ? grabbing : pointer;
+                                moved => {
+                                    if (self.pressed && selected == from-rank * 8 + from-file
+                                        && (abs((self.mouse-x - self.pressed-x) / 1px) > 5 || abs((self.mouse-y - self.pressed-y) / 1px) > 5)) {
+                                        dragging = true;
+                                    }
+                                }
+                                pointer-event(e) => {
+                                    if (e.button != PointerEventButton.left) { return; }
+                                    if (e.kind == PointerEventKind.down && inside) {
+                                        snap = -1;
+                                        from-file = file;
+                                        from-rank = rank;
+                                        root.press(file, rank);
+                                    }
+                                    if (e.kind == PointerEventKind.up || e.kind == PointerEventKind.cancel) {
+                                        if (dragging && e.kind == PointerEventKind.up && inside
+                                            && (file != from-file || rank != from-rank)) {
+                                            snap = rank * 8 + file;
+                                            root.press(file, rank);
+                                        }
+                                        dragging = false;
+                                    }
+                                }
+                            }
+                            for p in pieces: Image {
+                                visible: dragging && p.alive && p.file == from-file && p.rank == from-rank;
+                                x: drag.mouse-x - c / 2; y: drag.mouse-y - c / 2;
+                                width: c; height: c;
+                                source: Look.pieces[p.kind];
+                                image-fit: contain;
+                            }
+                        }
+                    }
+                    VerticalLayout {
+                        width: 230px; spacing: 16px;
+                        Card {
+                            vertical-stretch: 0;
+                            VerticalLayout {
+                                padding: 14px; spacing: 9px;
+                                Text { text: t[0]; font-size: 18px; color: Look.ivory; horizontal-alignment: center; }
+                                Action {
+                                    label: t[20] + "  ▾"; outline: true;
+                                    clicked => { root.open-list(); picking = true; }
+                                }
+                                Text { text: variation; wrap: word-wrap; font-size: 12px; color: Look.muted; horizontal-alignment: center; }
+                                Action { label: t[7]; icon: @image-url("../assets/icons/hint.svg"); clicked => { root.hint(); } }
+                                Action { label: t[8]; icon: @image-url("../assets/icons/flip.svg"); clicked => { root.flip(); } }
+                                Action {
+                                    label: !finished ? t[10] : more ? t[21] : t[9];
+                                    icon: @image-url("../assets/icons/restart.svg"); clicked => { root.again(); }
+                                }
+                                if finished && !ai: Action { label: t[22]; clicked => { root.play-ai(); } }
+                                Rectangle { height: 1px; background: Look.line; }
+                                Action { label: "← " + t[6]; outline: true; clicked => { root.menu(); } }
+                            }
+                        }
+                        Card {
+                            vertical-stretch: 1;
+                            VerticalLayout {
+                                padding: 14px; spacing: 8px;
+                                Text { text: t[18]; color: Look.ivory; }
+                                Scroll {
+                                    VerticalLayout {
+                                        alignment: start; spacing: 4px;
+                                        for row[n] in history: HorizontalLayout {
+                                            spacing: 6px;
+                                            Text { width: 30px; text: row.number; color: Look.muted; vertical-alignment: center; }
+                                            for mv[side] in [row.white, row.black]: Press {
+                                                property <int> at: n * 2 + side + 1;
+                                                width: 72px; height: 24px; label: mv; border-radius: 4px;
+                                                background: at == ply ? Look.gold : self.hover ? Look.line : transparent;
+                                                clicked => { root.go(at); }
+                                                Text { text: mv; color: at == ply ? #17241f : Look.ivory; }
+                                            }
+                                        }
+                                    }
+                                }
+                                HorizontalLayout {
+                                    spacing: 5px;
+                                    for nav[i] in ["|◀", "◀", "▶", "▶|"]: Press {
+                                        height: 30px; label: nav; border-radius: 6px; border-width: 1px; border-color: Look.line;
+                                        background: self.hover ? Look.line : transparent;
+                                        clicked => { root.go(i == 0 ? 0 : i == 1 ? ply - 1 : i == 2 ? ply + 1 : total); }
+                                        Text { text: nav; color: Look.gold; }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                Rectangle {
+                    height: 170px;
+                    background: Look.ivory;
+                    border-radius: 12px;
+                    border-width: error ? 3px : 0px;
+                    border-color: #d9362b;
+                    HorizontalLayout {
+                        padding: 16px; spacing: 14px;
+                        VerticalLayout {
+                            alignment: start;
+                            Rectangle {
+                                width: 40px; height: 40px; border-radius: 8px; background: #e2dfcd;
+                                Image { width: 34px; height: 34px; source: Look.pieces[black ? 11 : 5]; }
+                            }
+                        }
+                        Scroll {
+                            thumb: #17241f;
+                            VerticalLayout {
+                                alignment: start; spacing: 6px; padding-right: 12px;
+                                StyledText { text: comment; default-color: #17241f; default-font-size: 16px; }
+                                Text { text: note; wrap: word-wrap; color: #6c716d; font-size: 13px; }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if picking && screen == 2: Rectangle {
+            background: #00000080;
+            TouchArea { clicked => { picking = false; } }
+            Card {
+                width: min(parent.width - 80px, 640px);
+                height: min(parent.height - 120px, lessons.length * 44px + 24px);
+                TouchArea { }
+                Scroll {
+                    x: 12px; y: 12px; width: parent.width - 24px; height: parent.height - 24px;
+                    VerticalLayout {
+                        alignment: start; spacing: 4px; padding-right: 12px;
+                        for lesson[i] in lessons: Press {
+                            height: 40px; label: lesson; border-radius: 6px;
+                            background: self.hover ? Look.line : transparent;
+                            clicked => { picking = false; root.pick(i); }
+                            Text { x: 10px; width: parent.width - 20px; text: lesson; color: Look.ivory; overflow: elide; }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

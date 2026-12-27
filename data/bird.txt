@@ -1,0 +1,61 @@
+>ru **ДЕБЮТ БЕРДА: 1.f4** (ECO A02–A03)
+>ru 
+>ru **Кто и когда:** английский мастер Генри Эдвард Берд (1829–1908), бухгалтер и шахматист-любитель
+>ru очень высокого уровня. Играл 1.f4 с 1855 года около 40 лет. Ход знали и раньше,
+>ru но в 1885 году газета Hereford Times назвала дебют именем Берда.
+>ru Позже его применяли Нимцович, Тартаковер и Ларсен.
+>ru 
+>ru **Идеи белых:**
+>ru • взять под контроль поле e5 с фланга и поставить туда коня;
+>ru • «голландская защита» с лишним темпом;
+>ru • атака на королевском фланге, часто манёвр Qe1–h4.
+>ru **Минус:** f4 ослабляет собственного короля (диагональ e1–h4). Особенно опасен гамбит Фрома 1...e5.
+>en **BIRD'S OPENING: 1.f4** *(ECO A02–A03)*
+>en 
+>en **Who and when:** English master *Henry Edward Bird* (1829–1908), an accountant and very strong amateur.
+>en He played 1.f4 from 1855 for about 40 years. The move was known earlier,
+>en but in 1885 the *Hereford Times* named the opening after him.
+>en Nimzowitsch, Tartakower and Larsen later used it.
+>en 
+>en **White's ideas:**
+>en • control e5 from the flank and put a knight there;
+>en • a Dutch Defence with an extra tempo;
+>en • a kingside attack, often with Qe1–h4.
+>en 
+>en **Drawback:** f4 weakens your own king (the e1–h4 diagonal). Beware From's Gambit 1...e5.
+
+# ходы = комментарий к последнему ходу
+# ходы ! плохой_ход = почему плохой
+f4 = Берём под контроль e5, не трогая центральные пешки. | We control **e5** without touching the central pawns.
+! g4 = Ослабляет короля и ничего не даёт центру. | Weakens the king and does nothing for the centre.
+
+# Голландский вариант
+f4 d5 Nf3 = Конь усиливает контроль e5 и закрывает диагональ на h4. | The knight adds control of e5 and guards h4.
+f4 d5 ! g4 = Слон c8 просто забирает пешку. | The c8 bishop simply takes the pawn.
+f4 d5 Nf3 Nf6 e3 = Укрепляем f4 и открываем дорогу слону f1. | Supports f4 and opens the f1 bishop.
+f4 d5 Nf3 Nf6 e3 g6 Be2 = Скромно и надёжно, готовим рокировку. | Modest and solid, preparing to castle.
+f4 d5 Nf3 Nf6 e3 g6 Be2 Bg7 O-O = Король уходит из центра, ладья встаёт за пешку f. | The king leaves the centre, the rook gets behind the f-pawn.
+f4 d5 Nf3 Nf6 e3 g6 Be2 Bg7 O-O O-O d3 = Контролируем e4 и готовим e3-e4. | Controls e4 and prepares e3-e4.
+f4 d5 Nf3 Nf6 e3 g6 Be2 Bg7 O-O O-O d3 c5 Qe1 = Фирменный манёвр: ферзь идёт на h4 или g3 и поддерживает e4. | The signature manoeuvre: the queen heads to h4 or g3 and supports e4.
+f4 d5 Nf3 c5 e3 = Сначала укрепляем структуру. | Strengthen the structure first.
+f4 d5 Nf3 c5 e3 Nc6 Bb5 = Связываем или размениваем коня, который борется за e5. | Pin or trade the knight that fights for e5.
+f4 d5 Nf3 c5 e3 Nc6 Bb5 Bd7 O-O = Завершаем развитие королевского фланга. | Completes kingside development.
+f4 d5 Nf3 c5 e3 Nc6 Bb5 Bd7 O-O e6 b3 = Слон пойдёт на b2 и тоже будет смотреть на e5. | The bishop will go to b2 and also watch e5.
+
+# 1...Nf6
+f4 Nf6 Nf3 = Развитие и контроль e5. | Develops and controls e5.
+f4 Nf6 ! g4 = Конь f6 забирает пешку. | The f6 knight takes the pawn.
+f4 Nf6 Nf3 g6 e3 = Открываем слона f1, укрепляем f4. | Opens the f1 bishop and supports f4.
+f4 Nf6 Nf3 g6 e3 Bg7 Be2 = Готовим короткую рокировку. | Preparing to castle short.
+f4 Nf6 Nf3 g6 e3 Bg7 Be2 O-O O-O = Убираем короля в безопасность. | Gets the king to safety.
+f4 Nf6 Nf3 g6 e3 Bg7 Be2 O-O O-O d6 d3 = Не пускаем чёрных на e4. | Keeps Black out of e4.
+f4 Nf6 Nf3 g6 e3 Bg7 Be2 O-O O-O d6 d3 c5 Qe1 = Ферзь идёт на королевский фланг, готовим e4. | The queen goes to the kingside, preparing e4.
+
++ f4 d5 Nf3 Bg4 e3 Nd7 Be2
++ f4 d5 Nf3 c5 e3 Nc6 Bb5 e6 O-O
++ f4 d5 Nf3 Nc6 e3 Bg4 Bb5
++ f4 c5 Nf3 Nc6 e3 g6 Bb5 Bg7 O-O
++ f4 g6 Nf3 Bg7 e3 d6 Be2
++ f4 d6 Nf3 Bg4 e3 Nd7 Be2
++ f4 b6 e3 Bb7 Nf3 Nf6 Be2
++ f4 f5 e3 Nf6 Nf3 e6 Be2

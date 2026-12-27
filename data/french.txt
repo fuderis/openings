@@ -1,0 +1,30 @@
+>ru **Французская защита: 1.e4 e6.**
+>ru Получила имя после матча по переписке Лондон – Париж 1834 года, где её применили парижане.
+>ru **Идеи:** крепкая цепь пешек и подрыв c5. **Минус:** слон c8 часто заперт.
+>en **French Defence: 1.e4 e6.**
+>en Named after the 1834 London–Paris correspondence match, where the Paris team used it.
+>en **Ideas:** a sturdy pawn chain and the c5 break. **Drawback:** the c8 bishop is often shut in.
+e4 e6 = Готовим d5. | Prepare d5.
+e4 e6 d4 d5 = Атакуем центр. | Strike the centre.
+e4 e6 d4 d5 Nc3 Bb4 = Вариант Винавера: связываем коня. | The Winawer: pin the knight.
+e4 e6 d4 d5 Nc3 Bb4 e5 c5 = Подрываем d4. | Undermine d4.
+e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3 = Портим белым пешки. | Damage White’s pawns.
+e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3 bxc3 Ne7 = Конь не мешает пешке f. | The knight leaves the f-pawn free.
+e4 e6 d4 d5 e5 c5 = Бьём в основание цепи. | Hit the base of the chain.
+e4 e6 d4 d5 e5 c5 c3 Nc6 = Усиливаем давление на d4. | More pressure on d4.
+e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 = Давим на d4 и b2. | Pressure d4 and b2.
+e4 e6 d4 d5 exd5 exd5 = Слон c8 освободился. | The c8 bishop is free.
+e4 e6 d4 d5 exd5 exd5 Nf3 Bd6 = Активное развитие. | Active development.
+e4 e6 d4 d5 Nd2 c5 = Сразу бьём по центру. | Hit the centre at once.
+e4 e6 d4 d5 Nd2 c5 exd5 exd5 = Открываем слона. | Open the bishop.
++ e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3 bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4
++ e4 e6 d4 d5 Nc3 Bb4 exd5 exd5 Bd3 Nc6
++ e4 e6 d4 d5 Nc3 Bb4 a3 Bxc3 bxc3 dxe4 Qg4 Nf6
++ e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4
++ e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nh6
++ e4 e6 d4 d5 e5 c5 Nf3 Nc6
++ e4 e6 d4 d5 Nd2 c5 Ngf3 Nc6
++ e4 e6 d4 d5 exd5 exd5 Bd3 Nc6 c3 Bd6
++ e4 e6 Nf3 d5 Nc3 Nf6
++ e4 e6 d3 d5 Nd2 Nf6
++ e4 e6 Qe2 c5

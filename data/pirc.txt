@@ -1,0 +1,26 @@
+>ru **Защита Пирца – Уфимцева: 1.e4 d6 2.d4 Nf6.**
+>ru Разработана словенцем *Васей Пирцем* и советским шахматистом *Анатолием Уфимцевым* в 1940-х.
+>ru **Идеи:** пустить белых в центр, а затем подорвать его ходами e5 или c5.
+>en **Pirc–Ufimtsev Defence: 1.e4 d6 2.d4 Nf6.**
+>en Developed by the Slovene *Vasja Pirc* and the Soviet player *Anatoly Ufimtsev* in the 1940s.
+>en **Ideas:** let White build a centre, then break it with e5 or c5.
+e4 d6 = Гибкое начало. | A flexible start.
+e4 d6 d4 Nf6 = Нападаем на e4. | Attack e4.
+e4 d6 d4 Nf6 Nc3 g6 = Готовим фианкетто. | Prepare the fianchetto.
+e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 = Слон давит на d4. | The bishop eyes d4.
+e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O = Рокируем до подрыва. | Castle before striking.
+e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 = Фианкетто. | Fianchetto.
+e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O = Король в безопасности. | King safety.
+e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6 = Забираем поле d5. | Take away d5.
+e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 = Развиваемся. | Develop.
+e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2 c6 = Готовим b5. | Prepare b5.
+e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2 c6 f3 b5 = Контратака на ферзевом фланге. | Queenside counterattack.
++ e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3 Na6 O-O c5
++ e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O e5 Nfd7
++ e4 d6 d4 Nf6 Nc3 g6 Bg5 Bg7 Qd2 c6
++ e4 d6 d4 Nf6 Nc3 g6 Bc4 Bg7 Qe2 Nc6 e5 Ng4
++ e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2 c6 Bh6 Bxh6 Qxh6 Qa5
++ e4 d6 d4 Nf6 Nc3 g6 Be2 Bg7 h4 c5
++ e4 d6 d4 Nf6 Bd3 e5 c3 g6
++ e4 d6 d4 Nf6 f3 e5
++ e4 d6 d4 Nf6 Nc3 g6 g3 Bg7 Bg2 O-O Nge2 e5

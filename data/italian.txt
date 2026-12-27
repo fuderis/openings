@@ -1,0 +1,27 @@
+>ru **Итальянская партия: 1.e4 e5 2.Nf3 Nc6 3.Bc4.**
+>ru Один из старейших дебютов: его разбирали итальянцы *Полерио* и *Греко* в XVI–XVII веках.
+>ru **Идеи:** слон смотрит на слабое поле f7, затем c3, d3 или d4 и рокировка.
+>en **Italian Game: 1.e4 e5 2.Nf3 Nc6 3.Bc4.**
+>en One of the oldest openings, studied by *Polerio* and *Greco* in the 16th–17th centuries.
+>en **Ideas:** the bishop eyes f7, then c3, d3 or d4 and castling.
+e4 = Занимаем центр. | Take the centre.
+e4 e5 Nf3 = Развиваем коня и нападаем на e5. | Develop and attack e5.
+e4 e5 Nf3 Nc6 Bc4 = Слон целится в f7. | The bishop aims at f7.
+e4 e5 Nf3 Nc6 Bc4 Bc5 c3 = Готовим d4. | Prepare d4.
+e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 = Надёжно защищаем e4. | Solidly defend e4.
+e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O = Король в безопасности. | King safety.
+e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 = Ладья поддерживает e4. | The rook supports e4.
+e4 e5 Nf3 Nc6 Bc4 Nf6 d3 = Спокойно защищаем e4. | Calmly defend e4.
+e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O = Рокируем. | Castle.
+e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 = Усиливаем e4. | Reinforce e4.
+e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3 = Место слону и подготовка d4. | A retreat for the bishop, preparing d4.
+e4 e5 Nf3 Nc6 Bc4 Be7 d4 = Чёрные пассивны: бьём в центр. | Black is passive: strike the centre.
++ e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 a6 O-O d6 Re1 Ba7 h3
++ e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O a5 Re1 O-O h3
++ e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb6 Nc3
++ e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 d4 Bb6 O-O
++ e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 c3 d6 O-O
++ e4 e5 Nf3 Nc6 Bc4 Nf6 d3 h6 O-O d6 c3
++ e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 O-O
++ e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2
++ e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3

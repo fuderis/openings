@@ -1,0 +1,31 @@
+>ru **Ферзевый гамбит: 1.d4 d5 2.c4.**
+>ru Упоминается уже в рукописях конца XV века, стал главным дебютом в 1920–30-х.
+>ru **Идеи:** отвлечь пешку d5 и захватить центр.
+>en **Queen's Gambit: 1.d4 d5 2.c4.**
+>en Mentioned in late 15th-century manuscripts, it became a main line in the 1920s–30s.
+>en **Ideas:** deflect the d5 pawn and take over the centre.
+d4 = Занимаем центр. | Take the centre.
+d4 d5 c4 = Атакуем d5 с фланга. | Attack d5 from the flank.
+d4 d5 c4 e6 Nc3 = Давим на d5. | Pressure d5.
+d4 d5 c4 e6 Nc3 Nf6 Bg5 = Связываем коня. | Pin the knight.
+d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 = Открываем слона f1. | Open the f1 bishop.
+d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 = Заканчиваем развитие. | Develop.
+d4 d5 c4 dxc4 Nf3 = Не даём e7-e5. | Stop e7-e5.
+d4 d5 c4 dxc4 Nf3 Nf6 e3 = Отыгрываем пешку. | Win the pawn back.
+d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 = Пешка вернулась. | Pawn regained.
+d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O = Рокируем. | Castle.
+d4 d5 c4 c6 Nf3 = Развитие. | Develop.
+d4 d5 c4 c6 Nf3 Nf6 Nc3 = Давим на d5. | Pressure d5.
+d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 = Не даём удержать пешку ходом b5. | Stop b5 from keeping the pawn.
+d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 = Готовим взятие на c4. | Prepare to take on c4.
+d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 = Пешка вернулась. | Pawn regained.
++ d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 c6 Nf3 Qa5 Nd2
++ d4 d5 c4 e6 Nc3 Be7 Nf3 Nf6 Bg5 h6 Bh4 O-O e3
++ d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3
++ d4 d5 c4 e6 Nc3 c6 e3 Nf6 Nf3 Nbd7 Bd3
++ d4 d5 c4 Nf6 cxd5 Nxd5 Nf3
++ d4 d5 c4 Nc6 Nc3 Nf6 Nf3
++ d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 g3
++ d4 d5 c4 dxc4 Nf3 a6 e3 Nf6 Bxc4 e6 O-O
++ d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3
++ d4 d5 c4 c6 Nf3 Nf6 Nc3 a6 e3

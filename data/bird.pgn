@@ -1,0 +1,135 @@
+[Event "Bird Opening"]
+[ECO "A02"]
+
+1. f4 *
+
+[Event "Bird Opening: Batavo-Polish Attack"]
+[ECO "A02"]
+
+1. f4 Nf6 2. Nf3 g6 3. b4 *
+
+[Event "Bird Opening: Double Duck Formation"]
+[ECO "A02"]
+
+1. f4 f5 2. d4 d5 *
+
+[Event "Bird Opening: From's Gambit"]
+[ECO "A02"]
+
+1. f4 e5 *
+
+[Event "Bird Opening: From's Gambit, Bahr Gambit"]
+[ECO "A02"]
+
+1. f4 e5 2. Nc3 *
+
+[Event "Bird Opening: From's Gambit, Langheld Gambit"]
+[ECO "A02"]
+
+1. f4 e5 2. fxe5 d6 3. exd6 Nf6 *
+
+[Event "Bird Opening: From's Gambit, Lasker Variation"]
+[ECO "A02"]
+
+1. f4 e5 2. fxe5 d6 3. exd6 Bxd6 4. Nf3 g5 *
+
+[Event "Bird Opening: From's Gambit, Lipke Variation"]
+[ECO "A02"]
+
+1. f4 e5 2. fxe5 d6 3. exd6 Bxd6 4. Nf3 Nh6 5. d4 *
+
+[Event "Bird Opening: Hobbs Gambit"]
+[ECO "A02"]
+
+1. f4 g5 *
+
+[Event "Bird Opening: Hobbs-Zilbermints Gambit"]
+[ECO "A02"]
+
+1. f4 h6 2. Nf3 g5 *
+
+[Event "Bird Opening: Horsefly Defense"]
+[ECO "A02"]
+
+1. f4 Nh6 *
+
+[Event "Bird Opening: Lasker Gambit"]
+[ECO "A02"]
+
+1. f4 e5 2. fxe5 f6 *
+
+[Event "Bird Opening: Mujannah"]
+[ECO "A02"]
+
+1. f4 Nf6 2. c4 *
+
+[Event "Bird Opening: Myers Defense"]
+[ECO "A02"]
+
+1. f4 b5 *
+
+[Event "Bird Opening: Platz Gambit"]
+[ECO "A02"]
+
+1. f4 e5 2. fxe5 Ne7 *
+
+[Event "Bird Opening: Schlechter Gambit"]
+[ECO "A02"]
+
+1. f4 e5 2. fxe5 Nc6 *
+
+[Event "Bird Opening: Siegener Gambit"]
+[ECO "A02"]
+
+1. f4 e5 2. d4 exd4 3. Nf3 c5 4. c3 *
+
+[Event "Bird Opening: Swiss Gambit"]
+[ECO "A02"]
+
+1. f4 f5 2. e4 fxe4 3. Nc3 Nf6 4. g4 *
+
+[Event "Bird Opening: Wagner-Zwitersch Gambit"]
+[ECO "A02"]
+
+1. f4 f5 2. e4 *
+
+[Event "Bird Opening: Dutch Variation"]
+[ECO "A03"]
+
+1. f4 d5 *
+
+[Event "Bird Opening: Dutch Variation, Dudweiler Gambit"]
+[ECO "A03"]
+
+1. f4 d5 2. g4 *
+
+[Event "Bird Opening: Lasker Variation"]
+[ECO "A03"]
+
+1. f4 d5 2. Nf3 Nf6 3. e3 c5 *
+
+[Event "Bird Opening: Sturm Gambit"]
+[ECO "A03"]
+
+1. f4 d5 2. c4 *
+
+[Event "Bird Opening: Thomas Gambit"]
+[ECO "A03"]
+
+1. f4 d5 2. b3 Nf6 3. Bb2 d4 4. Nf3 c5 5. e3 *
+
+[Event "Bird Opening: Williams Gambit"]
+[ECO "A03"]
+
+1. f4 d5 2. e4 *
+
+[Event "Bird Opening: Williams Gambit"]
+[ECO "A03"]
+
+1. f4 d5 2. e4 dxe4 3. Nc3 Nf6 4. Qe2 *
+
+[Event "Bird Opening: Williams-Zilbermints Gambit"]
+[ECO "A03"]
+
+1. f4 d5 2. e4 dxe4 3. Nc3 Nf6 4. Nge2 *
+

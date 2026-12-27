@@ -1,0 +1,29 @@
+>ru **Королевский гамбит: 1.e4 e5 2.f4.**
+>ru Известен с XVI века, любимое оружие *романтической эпохи* XIX века.
+>ru **Идеи:** отдать пешку f ради центра и атаки по линии f. **Осторожно:** король открыт.
+>en **King's Gambit: 1.e4 e5 2.f4.**
+>en Known since the 16th century, the favourite weapon of the 19th-century *Romantic era*.
+>en **Ideas:** give the f-pawn for the centre and an attack on the f-file. **Careful:** your king is exposed.
+e4 = Занимаем центр. | Take the centre.
+e4 e5 f4 = Гамбит: отвлекаем пешку e5. | The gambit: lure the e5 pawn away.
+e4 e5 f4 exf4 Nf3 = Не даём шах на h4. | Stop the check on h4.
+e4 e5 f4 exf4 Nf3 g5 h4 = Подрываем пешки. | Undermine the pawns.
+e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 = Конь в центре. | Centralise the knight.
+e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 = Целимся в f7. | Aim at f7.
+e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 d5 exd5 = Берём и открываем линии. | Take and open lines.
+e4 e5 f4 exf4 Nf3 d6 d4 = Полный центр. | A full centre.
+e4 e5 f4 exf4 Nf3 d6 d4 g5 h4 = Расшатываем цепь. | Loosen the chain.
+e4 e5 f4 Bc5 Nf3 = Сначала развитие: fxe5 даёт Qh4+. | Develop first: fxe5 allows Qh4+.
+e4 e5 f4 Bc5 Nf3 d6 c3 = Готовим d4. | Prepare d4.
+e4 e5 f4 d5 exd5 = Принимаем контргамбит. | Accept the countergambit.
+e4 e5 f4 d5 exd5 e4 d3 = Подрываем пешку e4. | Challenge the e4 pawn.
+e4 e5 f4 d5 exd5 e4 d3 Nf6 dxe4 = Забираем. | Take it.
+e4 e5 f4 d5 exd5 e4 d3 Nf6 dxe4 Nxe4 Nf3 = Развиваемся. | Develop.
++ e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O
++ e4 e5 f4 exf4 Nf3 Nf6 e5 Nh5 d4
++ e4 e5 f4 exf4 Nf3 h6 d4 g5 h4
++ e4 e5 f4 exf4 Nf3 Be7 Bc4 Nf6 e5 Ng4 O-O
++ e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 d6 Nxg4 Nf6 Nxf6 Qxf6 Nc3
++ e4 e5 f4 d6 Nf3 exf4 Bc4
++ e4 e5 f4 Qh4 g3 Qe7 Nc3 exf4 d4
++ e4 e5 f4 Nf6 fxe5 Nxe4 Nf3

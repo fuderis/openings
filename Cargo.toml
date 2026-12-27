@@ -1,0 +1,20 @@
+[package]
+name = "openings"
+description = "A chess opening trainer (more than 10 openings + AI mode)."
+version = "0.3.0"
+edition = "2021"
+build = "src/build.rs"
+
+[dependencies]
+tokio = { version = "1.55.1", features = ["full"] }
+slint = "1.19"
+shakmaty = "=0.27.0"
+rodio = { version = "0.20", default-features = false, features = ["flac", "wav", "mp3"] }
+
+macron = { version = "0.8.3", features = ["derive", "path"] }
+atoman = { version = "0.16.2", features = ["toml-config", "logger"] }
+
+serde = { version = "1.0.230", features = ["derive"] }
+
+[build-dependencies]
+slint-build = "1.19"

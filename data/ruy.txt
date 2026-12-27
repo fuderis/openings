@@ -1,0 +1,30 @@
+>ru **Испанская партия: 3.Bb5.**
+>ru Названа в честь испанского священника *Руи Лопеса*, описавшего её в книге 1561 года.
+>ru **Идеи:** давление на коня c6, защищающего e5, долгая борьба за центр.
+>en **Ruy Lopez: 3.Bb5.**
+>en Named after the Spanish priest *Ruy López*, who described it in his 1561 book.
+>en **Ideas:** pressure on the c6 knight that guards e5, a long fight for the centre.
+e4 = Занимаем центр. | Take the centre.
+e4 e5 Nf3 = Развиваем коня и нападаем на e5. | Develop and attack e5.
+e4 e5 Nf3 Nc6 Bb5 = Давим на защитника e5. | Pressure the defender of e5.
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 = Сохраняем давление. | Keep the pressure.
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O = e4 можно временно отдать. | e4 can be offered for now.
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 = Защищаем e4. | Defend e4.
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 = Слон уходит и смотрит на f7. | The bishop steps back and eyes f7.
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 = Готовим d4. | Prepare d4.
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 = Не пускаем слона на g4. | Stop the bishop coming to g4.
+e4 e5 Nf3 Nc6 Bb5 Nf6 O-O = Берлинская защита: рокируем. | The Berlin: castle.
+e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 = Вскрываем центр. | Open the centre.
+e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 = Разрушаем пешки. | Damage the pawns.
+e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 = Отыгрываем пешку. | Regain the pawn.
+e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8 = Переходим в эндшпиль. | Head into the endgame.
++ e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3 Bd7 d4
++ e4 e5 Nf3 Nc6 Bb5 a6 Ba4 b5 Bb3 Na5 O-O d6 d4
++ e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3
++ e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Bc5 c3 Ba7 d4
++ e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4
++ e4 e5 Nf3 Nc6 Bb5 Bc5 c3 Nf6 O-O O-O d4
++ e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3
++ e4 e5 Nf3 Nc6 Bb5 f5 Nc3 fxe4 Nxe4 d5 Nxe5 dxe4 Nxc6
++ e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O
++ e4 e5 Nf3 Nc6 Bb5 g6 c3 a6 Ba4 d6 d4

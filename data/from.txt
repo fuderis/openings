@@ -1,0 +1,54 @@
+>ru
+>ru **Гамбит Фрома: 1.f4 e5.** Самый опасный ответ на дебют Берда: чёрные отдают пешку
+>ru ради быстрой атаки по диагонали h4–e1. Назван в честь датчанина *Мартина Фрома*.
+>ru **План белых:** взять пешку, сыграть Nf3, не дать ферзю выйти на h4 и спокойно развиться.
+>ru **Ранний шах 2...Qh4+:** всегда g3. Если после этого слон встал на e7, ферзя пешкой брать нельзя: мат.
+>en
+>en **From's Gambit: 1.f4 e5.** The most dangerous answer to Bird's Opening: Black gives a pawn
+>en for a fast attack on the h4–e1 diagonal. Named after the Dane *Martin From*.
+>en **White's plan:** take the pawn, play Nf3, keep the queen off h4 and develop calmly.
+>en **The early check 2...Qh4+:** always g3. If the bishop then goes to e7, don't take the queen: it's mate.
+f4 = Берём под контроль e5. | We control e5.
+# Гамбит Фрома
+f4 e5 fxe5 = Принимаем пешку: это самый принципиальный ответ. | Accept the pawn: the most principled reply.
+f4 e5 ! g3 = После exf4 gxf4 ферзь даёт мат на h4. | After exf4 gxf4 the queen mates on h4.
+f4 e5 fxe5 d6 exd6 = Возвращаться не нужно: берём и заставляем чёрных доказывать компенсацию. | Take it and make Black prove the compensation.
+f4 e5 fxe5 d6 exd6 Bxd6 Nf3 = Обязательно! Конь не пускает ферзя на h4. | **Essential!** The knight keeps the queen off h4.
+f4 e5 fxe5 d6 exd6 Bxd6 ! Nc3 = Грозит Qh4+ g3 Qxg3+ hxg3 Bxg3 с матом. | Allows Qh4+ g3 Qxg3+ hxg3 Bxg3 **mate**.
+f4 e5 fxe5 d6 exd6 Bxd6 Nf3 g5 g3 = Заранее встречаем g5-g4 и прикрываем диагональ. | Prepares for g5-g4 and covers the diagonal.
+f4 e5 fxe5 d6 exd6 Bxd6 Nf3 g5 ! h3 = Слон идёт на g3 с матом. | The bishop mates on g3.
+f4 e5 fxe5 d6 exd6 Bxd6 Nf3 g5 g3 g4 Nh4 = Конь уходит на край, но контролирует f5 и g2; лишняя пешка у нас. | The knight goes to the rim but controls f5 and g2; we keep the extra pawn.
+f4 e5 fxe5 Nc6 Nf3 = Защищаем e5 и прикрываем h4. | Defends e5 and covers h4.
+f4 e5 fxe5 Nc6 Nf3 d6 exd6 = Снова берём пешку. | Take the pawn again.
+f4 e5 fxe5 Nc6 Nf3 d6 exd6 Bxd6 d4 = Центр наш, дальше спокойное развитие. | The centre is ours; develop calmly.
+f4 e5 fxe5 d6 exd6 Bxd6 Nf3 g5 g3 g4 Nh4 Ne7 d4 = Центр наш; d4 открывает слона и ферзя для защиты. | We own the centre; d4 frees the bishop and queen to defend.
+f4 e5 fxe5 d6 exd6 Bxd6 Nf3 g5 g3 g4 Nh4 Ne7 d4 Ng6 Nxg6 = Меняем коня и ослабляем атаку. | Trade knights and blunt the attack.
+f4 e5 fxe5 d6 exd6 Bxd6 Nf3 g5 g3 g4 Nh4 Ne7 d4 Ng6 Nxg6 hxg6 Qd3 = Ферзь защищает g3. | The queen guards g3.
+f4 e5 fxe5 d6 exd6 Bxd6 Nf3 g5 g3 g4 Nh4 Ne7 d4 Ng6 Nxg6 hxg6 Qd3 Nc6 c3 = Укрепляем d4 и готовим развитие. | Support d4 and get ready to develop.
+f4 e5 fxe5 d6 exd6 Nf6 Nf3 = Сначала закрываем поле h4. | First cover h4.
+f4 e5 fxe5 d6 exd6 Nf6 Nf3 Bxd6 d4 = Берём центр. | Take the centre.
+f4 e5 fxe5 Nc6 Nf3 d6 exd6 Bxd6 d4 Bg4 e3 = Укрепляем d4, связка не страшна. | Supports d4; the pin is harmless.
+f4 e5 fxe5 f6 exf6 = Берём и эту пешку. | Take this pawn too.
+f4 e5 fxe5 f6 exf6 Nxf6 Nf3 = Конь прикрывает h4. | The knight covers h4.
+f4 e5 fxe5 f6 exf6 Nxf6 Nf3 d5 e3 = Открываем слона и держим центр. | Opens the bishop and holds the centre.
+f4 e5 fxe5 Ne7 Nf3 = Защищаем e5 и развиваемся. | Defend e5 and develop.
+f4 e5 fxe5 Ne7 Nf3 Ng6 d4 = Центр поддерживает пешку e5. | The centre supports the e5 pawn.
+f4 e5 fxe5 d6 exd6 Bxd6 ! e4 = Ферзь даёт шах на h4, и начинается сильная атака. | Qh4+ follows with a strong attack.
+f4 e5 fxe5 d6 exd6 Bxd6 ! d4 = Qh4+ g3 Bxg3+ выгоняет короля из укрытия. | Qh4+ g3 Bxg3+ drags the king out.
+f4 e5 fxe5 Qh4 g3 = Единственный ход: закрываемся пешкой. | The only move: block with the pawn.
+f4 e5 fxe5 Qh4 g3 Qe4 Nf3 = Ферзь целился в ладью h1: конь перекрывает диагональ. | The queen eyed the h1 rook: the knight shuts the diagonal.
+f4 e5 fxe5 Qh4 g3 Qe4 Nf3 Nc6 Nc3 = Развиваемся с темпом, нападая на ферзя. | Develop with tempo, hitting the queen.
+f4 e5 fxe5 Qh4 g3 Qe4 Nf3 Nc6 Nc3 Qf5 e4 = Снова темп и захват центра. | Another tempo, and we take the centre.
+f4 e5 fxe5 Qh4 g3 Qe4 Nf3 Nc6 Nc3 Qf5 e4 Qe6 d4 = Центр наш, у нас лишняя пешка. | The centre is ours and we are a pawn up.
+f4 e5 fxe5 Qh4 g3 Qe4 ! Nc3 = Ферзь берёт ладью: Qxh1. | The queen takes the rook: Qxh1.
+f4 e5 fxe5 Qh4 g3 Be7 Nf3 = **Ловушка!** Ферзя пешкой не берём, а нападаем на него конём. | **A trap!** Don't take the queen with the pawn; attack it with the knight.
+f4 e5 fxe5 Qh4 g3 Be7 ! gxh4 = Это ловушка: Bxh4 ставит **мат**. | It's a trap: Bxh4 is **mate**.
+f4 e5 fxe5 Qh4 g3 Qe7 Nf3 = Защищаем e5 и развиваемся. | Defend e5 and develop.
+f4 e5 fxe5 Qh4 g3 Qe7 Nf3 d6 d4 = Поддерживаем центр и открываем слона. | Support the centre and open the bishop.
+f4 e5 fxe5 Qh4 g3 Qe7 Nf3 d6 d4 dxe5 Nxe5 = Берём конём: он встаёт в центре и остаётся под защитой пешки d4. | Recapture with the knight: it is centralised and backed by the d4 pawn.
+
+f4 e5 fxe5 d6 exd6 Bxd6 Nf3 Nf6 g3 = Сначала прикрываем короля, потом ставим слона на g2. | Cover the king first, then put the bishop on g2.
+f4 e5 fxe5 d6 exd6 Bxd6 Nf3 Nh6 g3 = Сначала прикрываем короля от атаки по диагонали. | First cover the king against the diagonal attack.
+f4 e5 fxe5 d6 exd6 Bxd6 Nf3 Nh6 g3 Ng4 Bg2 = Слон защищает короля и смотрит в центр. | The bishop guards the king and eyes the centre.
+f4 e5 fxe5 Qh4 g3 Be7 Nf3 Qh5 Nc3 = Развиваемся и косвенно защищаем пешку e5, готовим Ne4. | Develop, support the initiative and prepare Ne4.
+f4 e5 fxe5 Qh4 g3 Be7 Nf3 Qh5 Nc3 c6 Ne4 = Конь в центре: прикрывает ключевые поля и мешает чёрным. | The centralised knight controls key squares.
